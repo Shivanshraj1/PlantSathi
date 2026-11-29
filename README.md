@@ -25,8 +25,9 @@ Plants cannot say "I am not well". They show it through their leaves. **It's you
 PlantSathi reads a leaf photo and tells you what plant it is, whether it is healthy or sick, how sure it is, and what you can do to help it.
 
 ## Why I built it
-<!-- Write 1 or 2 real lines in your own words. Example: "I am an AI/ML student. I wanted to turn my model from a notebook into something real people can use." -->
+Agriculture is the backbone of India. Millions of families depend on their crops, and a plant disease that is noticed late can destroy a season's work. Many farmers and home gardeners cannot reach an expert quickly.
 
+We built PlantSathi as our B.Tech CSE (AI/ML) minor project at Dev Bhoomi Uttarakhand University to make a first check easy: take a photo of a leaf, and get the likely disease and simple steps to act on.
 ## How to use
 1. Take a clear photo of one leaf, front side up, in daylight
 2. Upload it on the page
