@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-frontend-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
 </p>
 
-<!-- Add after you deploy:  **Live demo:** [https://your-link-here](https://shivansh11-plantsathi.hf.space/) -->
+**Live demo:** [https://your-link-here](https://shivansh11-plantsathi.hf.space/)
 
 ## Glimpses
 
