@@ -81,5 +81,6 @@ Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell pepper, Potato, Raspb
 | `assets/banner.svg` | Animated header used in this README |
 | `requirements.txt` | Python packages |
 
-<p align="center"><b>Made with pure hands 🤲 and a whole lot of ❤️</b></p>
+<p align="center"><b>Made with love 🤲 ❤️</b></p>
+
 [GitHub](https://github.com/Shivanshraj1) | [LinkedIn](https://linkedin.com/in/shivansh-rajput)
