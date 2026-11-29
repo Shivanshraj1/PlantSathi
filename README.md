@@ -13,18 +13,12 @@
 
 ## Glimpses
 
-<table align="center">
-  <tr>
-    <td width="50%" align="center">
-      <img src="assets/Planthome-fit.png" alt="PlantSathi home page" width="100%">
-      <br><sub><b>Home</b></sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="assets/Scan-fit.png" alt="PlantSathi leaf scan and result" width="100%">
-      <br><sub><b>Scan and result</b></sub>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="assets/Planthome.png" alt="PlantSathi home page" width="80%">
+</p>
+<p align="center">
+  <img src="assets/scan.png" alt="PlantSathi leaf scan and result" width="80%">
+</p>
 
 Plants cannot say "I am not well". They show it through their leaves. **It's your PlantSathi that u requires more than your jeevansathi.**
 
