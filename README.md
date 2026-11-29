@@ -11,11 +11,20 @@
 
 <!-- Add after you deploy:  **Live demo:** https://your-link-here -->
 
-## Screenshots
-<p align="center">
-  <img src="assets/Planthome.png" alt="PlantSathi home page" width="49%">
-  <img src="assets/Scan.png" alt="PlantSathi leaf scan and result" width="49%">
-</p>
+## Glimpses
+
+<table align="center">
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/Planthome-fit.png" alt="PlantSathi home page" width="100%">
+      <br><sub><b>Home</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/Scan-fit.png" alt="PlantSathi leaf scan and result" width="100%">
+      <br><sub><b>Scan and result</b></sub>
+    </td>
+  </tr>
+</table>
 
 Plants cannot say "I am not well". They show it through their leaves. **It's your PlantSathi that u requires more than your jeevansathi.**
 
