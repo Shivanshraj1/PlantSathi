@@ -11,6 +11,12 @@
 
 <!-- Add after you deploy:  **Live demo:** https://your-link-here -->
 
+## Screenshots
+<p align="center">
+  <img src="assets/Planthome.png" alt="PlantSathi home page" width="49%">
+  <img src="assets/scan.png" alt="PlantSathi leaf scan and result" width="49%">
+</p>
+
 Plants cannot say "I am not well". They show it through their leaves. **It's your PlantSathi that u requires more than your jeevansathi.**
 
 PlantSathi reads a leaf photo and tells you what plant it is, whether it is healthy or sick, how sure it is, and what you can do to help it.
