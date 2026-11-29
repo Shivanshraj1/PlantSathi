@@ -9,8 +9,9 @@
   <img src="https://img.shields.io/badge/Tailwind_CSS-frontend-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS">
 </p>
 
-**Live demo:** [https://your-link-here](https://shivansh11-plantsathi.hf.space/)
-
+<p align="center">
+  <a href="https://shivansh11-plantsathi.hf.space/"><img src="https://img.shields.io/badge/Live_Demo-Try_PlantSathi-2ea44f?style=for-the-badge&logo=huggingface&logoColor=white" alt="Live demo"></a>
+</p>
 ## Glimpses
 
 <p align="center">
