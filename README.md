@@ -17,7 +17,7 @@
   <img src="assets/Planthome.png" alt="PlantSathi home page" width="80%">
 </p>
 <p align="center">
-  <img src="assets/scan.png" alt="PlantSathi leaf scan and result" width="80%">
+  <img src="assets/Scan.png" alt="PlantSathi leaf scan and result" width="80%">
 </p>
 
 Plants cannot say "I am not well". They show it through their leaves. **It's your PlantSathi that u requires more than your jeevansathi.**
