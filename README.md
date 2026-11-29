@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://shivansh11-plantsathi.hf.space/"><img src="https://img.shields.io/badge/Live_Demo-Try_PlantSathi-2ea44f?style=for-the-badge&logo=huggingface&logoColor=white" alt="Live demo"></a>
+  <a href="https://shivansh11-plantsathi.hf.space/"><img src="https://img.shields.io/badge/Live_Demo-Open_PlantSathi-2ea44f?style=for-the-badge&logo=huggingface&logoColor=white" alt="Live demo"></a>
 </p>
+
 ## Glimpses
 
 <p align="center">
