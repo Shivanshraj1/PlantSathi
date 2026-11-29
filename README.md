@@ -97,5 +97,5 @@ Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell pepper, Potato, Raspb
 
 <p align="center">
   <a href="https://github.com/Shivanshraj1"><img src="https://img.shields.io/badge/GitHub-Shivanshraj1-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-  <a href="https://linkedin.com/in/shivansh-rajput-585b46188"><img src="https://img.shields.io/badge/LinkedIn-Shivansh_Rajput-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://linkedin.com/in/shivansh-rajput"><img src="https://img.shields.io/badge/LinkedIn-Shivansh_Rajput-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 </p>
