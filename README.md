@@ -74,7 +74,7 @@ Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell pepper, Potato, Raspb
 
 ## Run it on your computer
 1. Install **Python 3.12** (TensorFlow does not support the newest Python versions yet)
-2. Download this repo and put the trained model file `plant_disease_recog_model_sr.keras` next to `app.py`. It is not in the repo because of its size (213 MB).
+2. Download this repo and put the trained model file `plant_disease_recog_model_sr.keras` next to `app.py`
 3. Open a terminal in the project folder and run:
 
        py -3.12 -m venv venv
