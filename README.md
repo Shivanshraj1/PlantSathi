@@ -63,7 +63,7 @@ Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell pepper, Potato, Raspb
 | Frontend | One HTML file, Tailwind CSS, vanilla JavaScript, inline SVG animation |
 
 ## Model results
-- **96.8% test accuracy** on the held-out split of the training dataset
+- **95.95% test accuracy** on the held-out split of the training dataset
 - The dataset is a PlantVillage-based set with augmentation. Its photos are clean, single leaves on plain backgrounds, and the split was made after augmentation, so similar images can appear in both train and test.
 - So this number is likely higher than real-world accuracy. It has not been measured on field photos yet.
 
