@@ -523,7 +523,7 @@ const scrim=$('#scrim');
 function showResult(d){
   last={...d,scannedAt:istTime()};hideBanner();
   const pill=$('#rPill');pill.className='pill inline-flex items-center gap-2 rounded-full py-1 pl-2.5 pr-3.5 '+(d.healthy?'ok':'bad');
-  pill.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d.healthy?'M5 12.5l4.500 4.500L19 7.500':'M12 8v5M12 16.500v.01M10.300 3.900 2.500 17.500A2 2 0 0 0 4.200 20.500h15.600a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0Z'}"/></svg>${d.is_guess?'Closest known match':(d.healthy?'Healthy leaf':'Disease found')}`;
+  pill.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d.healthy?'M5 12.5l4.500 4.500L19 7.500':'M12 8v5M12 16.500v.01M10.300 3.900 2.500 17.500A2 2 0 0 0 4.200 20.500h15.600a2 2 0 0 0 1.700-3L13.700 3.900a2 2 0 0 0-3.400 0Z'}"/></svg>${d.result_type==='species_only'?'Possible plant match':d.is_guess?'Closest known match':(d.healthy?'Healthy leaf':'Disease found')}`;
   $('#rPlant').textContent=d.plant;$('#rName').textContent=d.disease;$('#rAbout').textContent=d.about;
   $('#rStepsH').textContent=d.healthy?'Keep it healthy':'What to do';
   $('#rSteps').replaceChildren(...d.steps.map(s=>Object.assign(document.createElement('li'),{textContent:s})));
@@ -534,6 +534,7 @@ function showResult(d){
   scrim.classList.add('on');$('#modal').focus();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     fg.style.strokeDashoffset=226.2*(1-d.confidence/100);
+    fg.closest('.meter').setAttribute('aria-label',d.confidence_kind==='species_match'?'Plant species match score':'Estimated disease match confidence');
     const t0=performance.now();(function n(t){const k=Math.min(1,(t-t0)/1300);$('#rPct').textContent=(d.confidence*(1-Math.pow(1-k,3))).toFixed(0)+'%';if(k<1)requestAnimationFrame(n)})(t0);
   }));
 }
@@ -550,13 +551,13 @@ function renderGarden(){
     const r=document.createElement('div');r.className='row glass flex items-center gap-3.5 rounded-[18px] px-[18px] py-3.5';
     r.innerHTML=`<span class="dot" style="background:${p.healthy?'var(--sprout)':'var(--gold)'}"></span><div class="min-w-0 flex-1"><b></b><div class="muted" style="font-size:.92rem"></div></div><button class="btn">Remove</button>`;
     r.querySelector('b').textContent=p.plant;
-    r.querySelector('.muted').textContent=`${p.disease}, ${p.confidence}% sure, saved ${p.savedAt||p.scannedAt||p.date}`;
+    r.querySelector('.muted').textContent=`${p.disease}, ${p.confidence}% match, saved ${p.savedAt||p.scannedAt||p.date}`;
     r.querySelector('button').onclick=()=>{g.splice(i,1);store.set('ps-garden',g);renderGarden()};
     return r}));
 }
 $('#save').onclick=()=>{
   if(!last)return;const g=store.get('ps-garden',[]);
-  g.unshift({plant:last.plant,disease:last.disease,healthy:last.healthy,confidence:last.confidence,scannedAt:last.scannedAt,savedAt:istTime()});
+  g.unshift({plant:last.plant,disease:last.disease,healthy:last.healthy,confidence:last.confidence,confidence_kind:last.confidence_kind,scannedAt:last.scannedAt,savedAt:istTime()});
   store.set('ps-garden',g.slice(0,30));renderGarden();
   const s=$('#save');s.textContent='Plant saved';s.disabled=true;
 };

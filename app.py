@@ -2,12 +2,14 @@
 """PlantSathi backend. Run:  python app.py   (needs plant_disease_recog_model_sr.keras next to it)."""
 import io
 import os
+import sys
 
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 import numpy as np
 import tensorflow as tf
 from flask import Flask, jsonify, request, send_from_directory
 from PIL import Image, ImageOps
+from plant_analysis import analyze
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.environ.get("MODEL_PATH", os.path.join(BASE, "plant_disease_recog_model_sr.keras"))
@@ -195,13 +197,11 @@ def index():
 @app.get("/api/info")
 def info():
     crops = sorted({names(k)[0] for k in CLASSES if k != BACKGROUND})
-    return jsonify(crops=crops, diseases=len(CURES))
+    return jsonify(crops=crops, species_identification=True, diseases=len(CURES))
 
 
 @app.post("/api/predict")
 def predict():
-    if model is None:
-        return fail("no_model", "Model not loaded", f"Put {os.path.basename(MODEL_PATH)} next to app.py and restart.", 503)
     f = request.files.get("image")
     if not f:
         return fail("no_file", "No photo received", "Choose a leaf photo and try again.", 400)
@@ -209,37 +209,8 @@ def predict():
         img = ImageOps.exif_transpose(Image.open(f.stream)).convert("RGB")
     except Exception:
         return fail("bad_file", "Can't read this file", "Upload a JPG, PNG or WebP photo.", 400)
-    green, sharp = leaf_checks(img)
-    if green < GREEN_MIN:
-        return fail("not_leaf", "This doesn't look like a leaf",
-                    "I couldn't find enough leaf colour. Photograph one leaf up close, in daylight.")
-    if sharp < BLUR_MIN:
-        return fail("blurry", "Photo is too blurry", "Hold steady, tap to focus on the leaf and try again.")
-
-    logits = model.predict(to_batch(img), verbose=0)[0].astype("float64")
-    probs = np.exp(logits - logits.max())
-    probs /= probs.sum()
-    order = probs.argsort()[::-1]
-    top = int(order[0])
-    key = CLASSES[top]
-
-    if key == BACKGROUND:
-        return fail("no_leaf", "No leaf found", "I only see background. Fill the frame with a single leaf.")
-    plant, disease = names(key)
-    about, steps, prevent = CURES.get(key, HEALTHY)
-    confidence = confidence_from_distribution(probs, order)
-    is_guess = confidence < 65.0
-    if is_guess:
-        about = ("This is the closest match among the crops PlantSathi knows, but the leaf may be a different plant or disease. "
-                 "Compare the symptoms before using any treatment. " + about)
-        steps = ["Retake one close, well-lit photo of a single leaf, including both sides if possible.",
-                 "Compare the visible spots, colour and leaf shape with a trusted local source.",
-                 "Ask a local agriculture officer before applying a spray based on this estimate."]
-        prevent = "This is a tentative match. Do not treat the result as a diagnosis until it is verified."
-    alts = [dict(zip(("plant", "disease"), names(CLASSES[i])), confidence=round(float(probs[i]) * 100, 1))
-            for i in order[1:4] if CLASSES[i] != BACKGROUND]
-    return jsonify(ok=True, plant=plant, disease=disease, healthy=key.endswith("healthy"),
-                   confidence=confidence, is_guess=is_guess, about=about, steps=steps, prevent=prevent, alternatives=alts)
+    payload, status = analyze(img, sys.modules[__name__])
+    return jsonify(payload), status
 
 
 try:

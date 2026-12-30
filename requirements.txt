@@ -3,3 +3,5 @@ pillow>=10.0
 numpy
 tensorflow==2.21.0
 gunicorn
+onnxruntime>=1.20,<2
+huggingface-hub>=0.26,<2

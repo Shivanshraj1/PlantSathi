@@ -40,7 +40,8 @@ We built PlantSathi as our B.Tech CSE (AI/ML) minor project at Dev Bhoomi Uttara
 - Detects 26 diseases and healthy leaves across 14 crops (39 classes including a "background" class)
 - Shows a confidence score and the next most likely matches
 - Gives simple treatment and prevention steps for every disease
-- Rejects uploads that are blurry, have too little leaf colour, show only background, or where the model is not confident enough (below 75%)
+- Suggests species from a second, CPU-based Pl@ntNet-300K model for dry or unsupported leaves when the match is strong enough.
+- Shows the species match score separately from a disease result. Blurry or inconclusive uploads get retake guidance.
 - Animated leaf scanner, result card and error messages
 - Light and dark theme, works on phones
 - "My garden" saves your scans in your own browser only. No account needed.
@@ -50,7 +51,7 @@ Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell pepper, Potato, Raspb
 
 ## How it works
 1. The browser sends your photo to a Flask API
-2. The backend checks the image for leaf colour and sharpness
+2. The backend checks sharpness and leaf colour, and runs species recognition. Dry or unsupported leaves can receive a species-only result.
 3. The photo is resized to 160x160 RGB and passed to an EfficientNetB4 model (transfer learning)
 4. The model output goes through softmax to give the confidence score
 5. The result is matched with disease and treatment information and shown on the page
@@ -68,7 +69,7 @@ Apple, Blueberry, Cherry, Corn, Grape, Orange, Peach, Bell pepper, Potato, Raspb
 - So this number is likely higher than real-world accuracy. It has not been measured on field photos yet.
 
 ## Honest limitations
-- It only knows the 14 plants listed above
+- The disease classifier covers the 14 crops above. A separate 1,081-species model can suggest a plant identity, but a match score is not a calibrated probability or a diagnosis.
 - The model was not trained on non-leaf images (faces, objects). The non-leaf checks are simple rules, so some bad photos may get through.
 - Treatment text is general advice and has no dosages. Always read the product label and ask a local agriculture officer before spraying.
 
