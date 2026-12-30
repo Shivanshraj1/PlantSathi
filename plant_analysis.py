@@ -15,6 +15,7 @@ SPECIES_MODEL = "plantnet_resnet18_int8.onnx"
 SPECIES_LABELS = "plantnet300K_species_id_2_name.json"
 SPECIES_MIN = 0.45
 SPECIES_MARGIN = 0.15
+SPECIES_OVERRIDE_MIN = 75.0
 DISEASE_MIN = 80.0
 _session_lock = Lock()
 _logger = logging.getLogger(__name__)
@@ -139,7 +140,7 @@ def analyze(image, core):
         match, species_unavailable = None, True
 
     crop = _TAXA.get(" ".join(match[0].split()[:2])) if match else None
-    if match and crop is None:
+    if match and crop is None and (dry_or_low_green or match[1] >= SPECIES_OVERRIDE_MIN):
         return _species_result(match, "This likely plant is outside PlantSathi’s disease dataset.")
     if dry_or_low_green:
         if match:
@@ -167,9 +168,12 @@ def analyze(image, core):
         return _fail("no_leaf", "No clear leaf found", "Fill the frame with one leaf for the disease scan.")
     plant, disease = core.names(key)
     confidence = core.confidence_from_distribution(average, order)
-    if confidence < DISEASE_MIN or not np.all(probs.argmax(axis=1) == top) or (crop and crop != plant):
+    conflicting_species = match and crop != plant and match[1] >= SPECIES_OVERRIDE_MIN
+    if confidence < DISEASE_MIN or not np.all(probs.argmax(axis=1) == top) or conflicting_species:
         if match:
-            return _species_result(match, "The disease model didn’t produce a reliable result for this photo.", crop)
+            reason = ("The disease model didn’t produce a reliable result for this photo." if crop
+                      else "This likely plant is outside PlantSathi’s disease dataset.")
+            return _species_result(match, reason, crop)
         return _fail("uncertain_leaf", "No reliable match",
                      "This may be outside PlantSathi’s disease dataset. " + " ".join(_RETAKE))
     about, steps, prevent = core.CURES.get(key, core.HEALTHY)
