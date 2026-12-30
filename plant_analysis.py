@@ -13,7 +13,7 @@ MODEL_REPO = "cpoisson/plantnet300k-resnet18"
 MODEL_REVISION = "d15cde6e60e07c40369f597467e63bb99a8034b9"
 SPECIES_MODEL = "plantnet_resnet18_int8.onnx"
 SPECIES_LABELS = "plantnet300K_species_id_2_name.json"
-SPECIES_MIN = 0.45
+SPECIES_MIN = 0.70
 SPECIES_MARGIN = 0.15
 SPECIES_OVERRIDE_MIN = 75.0
 DISEASE_MIN = 80.0
@@ -98,7 +98,7 @@ def identify_species(image):
     if (not np.all(probs.argmax(axis=1) == top) or average[top] < SPECIES_MIN
             or average[top] - average[runner] < SPECIES_MARGIN):
         return None
-    return labels[top], round(float(average[top]) * 100, 1)
+    return labels[top], round(min(99.0, float(average[top]) * 100), 1)
 
 
 def _species_result(match, reason, crop=None):
